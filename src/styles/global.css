@@ -153,3 +153,31 @@ hr {
 	/* added line to stop words getting smushed together (as they go onto separate lines and some screen readers do not understand line feeds as a space */
 	white-space: nowrap;
 }
+
+/* Tables in articles */
+table {
+	display: block;
+	max-width: 100%;
+	overflow-x: auto;
+	border-collapse: collapse;
+	margin: 1.5em 0;
+	font-size: 0.95em;
+}
+th,
+td {
+	padding: 0.6em 0.9em;
+	border: 1px solid rgb(var(--gray-light, 229, 233, 240));
+	text-align: left;
+	vertical-align: top;
+}
+th {
+	background: rgb(var(--gray-light, 229, 233, 240));
+	color: rgb(var(--black, 15, 18, 25));
+	font-weight: 700;
+}
+tbody tr:nth-child(even) {
+	background: rgba(var(--gray-light, 229, 233, 240), 0.35);
+}
+tbody td:first-child {
+	font-weight: 600;
+}
