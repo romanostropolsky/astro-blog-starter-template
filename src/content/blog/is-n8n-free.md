@@ -1,231 +1,216 @@
 ---
-title: 'Is n8n Free? Every Free and Paid Option Explained'
-description: 'Is n8n free? Compare Community, Registered Community, the 14-day Cloud trial and paid plans, with limits, a Docker setup and a free-first path.'
-pubDate: 'Dec 04 2026'
-updatedDate: 'Dec 04 2026'
+title: 'Is n8n Free? A Simple Guide for Beginners'
+description: 'Is n8n free? A plain-language guide to every free and paid way to use n8n, with no technical background needed.'
+pubDate: 'Dec 02 2026'
+updatedDate: 'Dec 13 2026'
 ---
 
-**Short answer: yes, if you host it yourself.** The n8n Community edition costs nothing in license fees for personal projects and for running your own business. n8n Cloud, where n8n hosts everything for you, has a free trial but no permanent free plan.
+**Short answer: yes, n8n can be free, if you run it on your own computer.** If you want n8n to run it for you on the internet, you get a free 14-day trial, and after that you pay.
 
-I'm a beginner. I run n8n on a Windows computer with Docker, and I set it up with step-by-step help from Claude, an AI assistant. This guide is the map I wanted before I started. Prices and limits were checked against n8n's official pricing page and documentation on December 4, 2026. They can change, so check again before you pay.
+You don't need to be a programmer to read this guide. I'm not one either. I'm a beginner, and I set n8n up on my Windows computer with step-by-step help from an AI assistant, Claude. This is the guide I wished I had on day one.
 
-![Decision diagram: which n8n option fits you](/images/n8n-options.png)
+Prices were checked on n8n's official website on December 4, 2026. They can change, so look again before you pay.
 
-## All your options at a glance
+## What is n8n, in one minute?
 
-| Option | Price | Who hosts it | Main limit |
+Imagine a row of dominoes. You tip the first one, and all the others fall by themselves.
+
+n8n lets you build a row of dominoes for your computer work. For example: *"Every morning, find the latest news, and send it to my email."* You build it once, and then it runs by itself. Such a chain is called a **workflow**.
+
+## A real example: social media on autopilot
+
+Say you run a small page about cooking, and you want to post every day. Each day you must think of an idea, write the text, make a picture and publish. That is a lot of repeating work.
+
+With n8n, you build the dominoes once:
+
+1. **Your idea list.** You keep a simple table with post ideas, one per row.
+2. **Every morning at 8:00,** n8n takes the next idea from the table.
+3. **An AI tool writes the post** and a short caption.
+4. **n8n saves the draft** for you to look at.
+5. **You check it, press "OK",** and it goes out to your page. Nothing is posted without your approval.
+
+You spend 5 minutes a day instead of 1 hour.
+
+The same dominoes can also make **videos**. That is what I am building: a table of topics, then an AI writes the script, a voice reads it, and a video file comes out at the end. I'll show that whole journey in this blog, step by step.
+
+**How many runs does it use?** One post a day is about 30 runs a month. That fits easily into the free version, and even into the 1,000 runs of the trial.
+
+## Which option fits me?
+
+![Which n8n option fits you](/images/n8n-options.png)
+
+## The options in plain words
+
+There are two ways to use n8n:
+
+- **On your own computer.** Like a game you install. Free, but you look after it.
+- **On n8n's computers (called "Cloud").** Like a website you log in to. n8n looks after everything, but it costs money after the trial.
+
+| Option | Price | Where it runs | In one sentence |
 |---|---|---|---|
-| Community edition | Free | You | Some team and company features are missing |
-| Registered Community | Free | You | Same, plus a few extras |
-| Cloud free trial | Free for 14 days | n8n | 1,000 executions |
-| Cloud Starter | €20/month, billed annually | n8n | 2,500 executions per month |
-| Cloud Pro | €50/month, billed annually | n8n | 10,000 executions per month |
-| Business | €667/month, billed annually | You | 40,000 executions per month |
-| Enterprise | Contact sales | n8n or you | Custom |
+| Community edition | Free | Your computer | The free version. It does almost everything |
+| Registered Community | Free | Your computer | The same, plus a few free extras for signing up with your email |
+| Cloud free trial | Free for 14 days | n8n's computers | Try it before you decide |
+| Cloud Starter | €20 a month if you pay for a year | n8n's computers | For one person with small tasks |
+| Cloud Pro | €50 a month if you pay for a year | n8n's computers | For tasks that run often |
+| Business | €667 a month if you pay for a year | Your computer | For companies, with extra team features |
+| Enterprise | Ask n8n | Either | For very large companies |
 
-n8n may show other currencies depending on where you are. Paying monthly costs more: the pricing page says annual billing saves 17%.
+Paying month by month costs more. Paying for a whole year saves 17%. Your website may show another currency.
 
-## First, what is an execution?
+## What does "a run" mean?
 
-An **execution** is one run of a whole workflow. A workflow with 3 steps and a workflow with 30 steps both use one execution per run. This matters because n8n's paid plans are priced by monthly executions, not by the number of steps.
+Paid plans don't count your steps. They count **runs**. A run is one full trip of your dominoes, from the first to the last. n8n's own word for it is "execution".
 
-A **workflow** is your automation: a chain of blocks called **nodes**. For example: "every morning, read a news feed, then send me an email".
+A small chain with 3 steps is one run. A big chain with 30 steps is also one run. That makes your bill easy to predict.
 
-## Option 1: Community edition (free, self-hosted)
+## Option 1: The free version on your computer
 
-"Self-hosted" means n8n runs on a computer you control: your laptop, a home server or a rented server. The Community edition includes almost the complete feature set of n8n, and there is no monthly execution quota to buy.
+This is the **Community edition**. You install it on your own computer, and you pay n8n nothing. It has almost everything n8n can do, and there is no limit on how many runs you do.
 
-### What the Community edition does not include
+What is missing? Mostly things that big teams need. Here they are in plain words:
 
-According to n8n's documentation, these features are missing:
-
-| Missing feature | What it means in plain words |
+| Missing | What it is |
 |---|---|
-| Custom variables | Saved values you can reuse across workflows |
-| Environments | Separate spaces for testing and for real work |
-| Version control using Git | Tracking workflow changes in a Git repository |
-| External secrets | Keeping passwords and API keys in a separate secrets service |
-| External storage for binary data | Storing files such as images and videos in outside storage |
-| Log streaming | Sending logs to a monitoring service (normal logging is included) |
-| Multi-main mode | Running several main servers for reliability (queue mode is included) |
-| Team projects | Grouping workflows by team |
-| SSO (SAML, OIDC, LDAP) | Signing in with a company account |
-| Sharing workflows and credentials | Only the instance owner and the creator can access them |
+| Teamwork | Sharing your workflows and passwords with other people |
+| Company login | Signing in with a work account |
+| Test and real copies | Keeping a safe copy for testing, away from the real one |
+| Change history | Tracking every change in a special tool |
+| Saved values | Keeping values you can reuse everywhere |
+| Secret keeper | Storing passwords in a separate vault |
+| Extra monitoring | Sending reports to other tools |
 
-If you work alone and are just learning, you will probably not miss most of these.
+If you work alone, you will probably not miss any of these.
 
-## Option 2: Registered Community edition (still free)
+## Option 2: Sign up for free extras
 
-This is the step many beginners skip. You register your Community edition with an email address and receive a free license key. It unlocks:
+This is a step many beginners miss, and it costs nothing. You give n8n your email, and n8n sends you a free key. The key unlocks:
 
-- **Folders**, to keep your workflows organized.
-- **Debug in editor**, to copy data from a past run into the editor and fix a problem using that data.
-- **Custom execution data**, to save, find and annotate information about your runs.
+- **Folders**, to keep your workflows tidy.
+- **A fix-it helper**, to copy information from an old run and use it while you repair a problem.
+- **Notes on your runs**, to save and search extra information about them.
 
-### How to unlock it
+### How to get the key
 
-1. Open your n8n and click the **three dots** icon in the lower-left corner.
-2. Choose **Settings**, then **Plan & usage** (some versions call it **Usage and plan**).
-3. Click **Unlock**, enter your email and select **Send me a free license key**.
-4. Open the email from n8n.
-5. Click the activation button in the email, or return to the same settings page, select **Enter activation key** and paste the key.
+1. Open n8n on your computer.
+2. In the bottom-left corner, click the **three dots**.
+3. Click **Settings**, then **Plan & usage**. On some versions it is called **Usage and plan**.
+4. Click **Unlock**, type your email and click **Send me a free license key**.
+5. Open your email. Click the button inside it. Or go back to the same page, click **Enter activation key** and paste the key.
 
-On a brand new installation, you can also choose to register while creating your account.
+n8n says the key never expires once it is activated. Keep it private, like a password.
 
-n8n's documentation says that once activated, the license does not expire. Registering does not unlock the paid features in the table above. Treat your key like a password and hide it in screenshots.
+## Option 3: The 14-day free trial
 
+Don't want to install anything? Use the trial. You make an account, and n8n opens in your web browser.
 
-## Option 3: The 14-day Cloud free trial
+**What you get**
 
-If you don't want to install anything, n8n Cloud is the fastest start. You sign up, and the editor opens in your browser.
+- 14 days to try it.
+- Up to **1,000 runs** in total.
+- Most of the Pro features.
+- **No bank card** needed.
 
-### What you get
+**What you don't get:** a few Pro extras, such as admin roles and the connection n8n gives to programmers (called the "public API"). You also can't leave a long job running for more than 3 minutes.
 
-- **14 days** with Pro-level features, such as global variables, the Insights dashboard and 5 days of workflow history
-- **1,000 executions** in total
-- **5 concurrent executions** (runs happening at the same moment)
-- A **180-second timeout** for a single execution
-- **1 team project**
-- Limited AI credits
-- **No credit card** needed
+### What happens when the trial ends
 
-### What you don't get
+Nothing is charged. If you don't pay, n8n **deletes your account**. You have 90 days to download your workflows. After that, they are gone forever. In the Cloud settings, find **Export**, choose a backup and click **Download workflows**.
 
-The trial is not a full copy of Pro. According to the pricing page, it does not include admin roles, the project editor role, named versions, workflow diffs or the n8n public API. If your plan depends on controlling n8n through its API, the trial won't let you test that.
+One catch: the download holds only your workflows, **not your passwords and logins**. You'll need to add those again.
 
-### What happens when it ends
+My advice: download your work while the trial is still on. Don't wait for the last day.
 
-You don't need to cancel anything, and you are not charged. If you don't upgrade, the trial expires and n8n deletes your instance.
+### How fast can 1,000 runs disappear?
 
-You have **90 days** after the trial ends to download your workflows. After that, they are permanently deleted. In the Cloud console, open **Export**, pick a backup under **Workflow backups** and select **Download workflows**. These backups contain workflows only, **never credentials**, so you will have to connect your accounts again in a new instance.
+![Plan limits compared with how often your workflow runs](/images/n8n-executions.png)
 
-My advice: don't wait for the last day. Export any workflow you care about while the trial is still running.
+If your workflow runs **every 5 minutes**, that is 288 runs a day. 1,000 runs would be gone in about three and a half days. When you are testing, start the workflow yourself by hand, or make it run only once a day.
 
-*There is also a separate 14-day trial of the Business plan. Unlike the Cloud trial, it requires a credit card.*
+## Option 4: Paid plans
 
-### How fast 1,000 executions can disappear
+Pay when something really stops you, not before.
 
-| Your schedule | Runs in about a month | Fits in 1,000? |
-|---|---|---|
-| Once a day | about 30 | Yes |
-| Once an hour | about 720 | Yes |
-| Every 15 minutes | about 2,900 | No |
-| Every 5 minutes | about 8,600–8,900 | No |
+- **Starter** is for one person with small jobs. It allows 2,500 runs a month.
+- **Pro** is for jobs that run often. It allows 10,000 runs a month.
+- **Business** is for small companies that need team features. Remember: it runs on **your** computer, not on n8n's.
+- **Enterprise** is for very large companies.
 
-The trial lasts only 14 days, but the lesson is the same: a workflow that runs every 5 minutes makes 288 runs a day and would use up 1,000 executions in about three and a half days. While testing, run your workflow by hand or choose a long interval.
+Tiny companies with fewer than 20 people may get 50% off Business with n8n's Startup plan.
 
-![Bar chart: n8n plan execution limits compared with schedule usage](/images/n8n-executions.png)
+## "Free" doesn't mean it costs nothing
 
-## Option 4: Paid plans, and when they make sense
+The n8n program is free. The things around it may not be:
 
-| Plan | Executions per month | Concurrent executions | Worth considering when |
-|---|---|---|---|
-| Starter | 2,500 | 5 | You want hosting handled for you and your workflows are light |
-| Pro | 10,000 | 20 or 50, depending on plan size | You run important workflows often, or need global variables and admin roles |
-| Business | 40,000 | Check with n8n | A company with fewer than 100 employees needs SSO, Git or environments on its own servers |
-| Enterprise | Custom | 200+ | You need external secrets, log streaming or dedicated support |
+- **Your computer must be on.** If it sleeps, your workflow sleeps too.
+- **Other services have their own prices.** For example, AI writing tools and voice tools usually charge you separately.
+- **You are the boss of your own n8n.** Updates, backups and safety are your job.
+- **Special doorbells need extra work.** Some tools need to "ring" your n8n from the internet. A computer at home is hidden from the internet by default.
+- **A computer that is always on costs money** if you rent one.
 
-Two details are easy to miss. Business is **self-hosted only**, so paying for it does not give you hosting. And Starter limits a single execution to 5 minutes, while Pro allows 40.
+n8n itself says that running it on your own is for experienced people. As a beginner, I think the best start is on your own computer, just for learning.
 
-Small companies with fewer than 20 employees can check n8n's **Startup plan**, which offers 50% off Business if you qualify.
+## How to install it for free (optional)
 
-## "Free" does not mean zero cost
+This part is a bit technical. You can skip it and use the trial first.
 
-Self-hosting has no license fee, but keep these in mind:
+You need a free program called **Docker Desktop**. Think of it as a lunchbox: n8n sits inside, and nothing spills onto the rest of your computer. [Download it here](https://docs.docker.com/get-docker/), install it and open it.
 
-- **Your computer must be on.** If n8n runs on your laptop and the laptop sleeps, scheduled workflows don't run.
-- **Outside services have their own prices.** AI models, voice generators and other APIs bill you separately.
-- **You are the administrator.** Updates, backups and security are your job.
-- **Webhooks need extra setup.** A service on the internet cannot reach `localhost` on your computer by default.
-- **A server costs money** if you want n8n online around the clock.
+Then open a text window for typing commands. On Windows, search the Start menu for **PowerShell** and open it.
 
-n8n itself recommends self-hosting for experienced users, because mistakes can lead to data loss or security problems. As a beginner, I think running it **locally, for learning**, is a reasonable place to start. Putting it on the public internet is a bigger step.
-
-## How to run n8n for free with Docker
-
-**Docker** is a program that runs applications in isolated boxes called **containers**. Install [Docker Desktop](https://docs.docker.com/get-docker/) and start it.
-
-A note before you copy anything: n8n currently marks its simple Docker instructions as outdated and recommends [Docker Compose](https://docs.n8n.io/deploy/host-n8n/install-options/install-using-docker-compose/). The official Compose guide also sets up extra services for the n8n Assistant, asks for at least 4 GB of RAM and 2 vCPUs, and asks Windows users to work inside WSL. The single command below is shorter and fine for a first local experiment. For anything serious, follow the current official guide.
-
-If you already run n8n, don't switch commands blindly. A different volume name will open an empty n8n.
-
-**Step 1.** Create a volume, a place where Docker keeps your data:
+**Step 1.** Make a place to keep your data. Copy this line, paste it, and press Enter:
 
 ```shell
 docker volume create n8n_data
 ```
 
-**Step 2.** Start n8n. Replace `Europe/London` with [your time zone](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones).
-
-On **Windows PowerShell**, use this one line:
+**Step 2.** Start n8n. Replace `Europe/London` with [your own time zone](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones). Everything must stay on one line:
 
 ```powershell
 docker run -it --rm --name n8n -p 5678:5678 -e GENERIC_TIMEZONE="Europe/London" -e TZ="Europe/London" -e N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS=true -v n8n_data:/home/node/.n8n n8nio/n8n
 ```
 
-On **Mac or Linux**:
+**Step 3.** Open your web browser and go to `http://localhost:5678`. Make your account. You're in!
 
-```shell
-docker run -it --rm \
-  --name n8n \
-  -p 5678:5678 \
-  -e GENERIC_TIMEZONE="Europe/London" \
-  -e TZ="Europe/London" \
-  -e N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS=true \
-  -v n8n_data:/home/node/.n8n \
-  n8nio/n8n
-```
+Keep the black window open while you use n8n. Your work is saved in the data place from Step 1, so it is still there next time.
 
-**Step 3.** Open `http://localhost:5678` in your browser and create your account.
+Two warnings. First, if you already use n8n, **don't run these lines again**. Second, n8n now calls this method "outdated" and recommends a newer one, called Docker Compose. It is good for learning, but before you do anything serious, [read n8n's current guide](https://docs.n8n.io/deploy/host-n8n/install-options/install-using-docker-compose/) or ask an AI assistant to walk you through it.
 
-What the settings do:
+## Can I use free n8n to make money?
 
-- `-p 5678:5678` lets your browser reach n8n.
-- `GENERIC_TIMEZONE` sets the time used by schedule nodes.
-- `TZ` sets the system time inside the container.
-- `N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS=true` protects the n8n settings file.
-- `-v n8n_data:/home/node/.n8n` keeps your workflows and credentials after a restart.
+Mostly yes. n8n isn't "open source" in the strict sense. It uses its own rules, called the **Sustainable Use License**. In plain words:
 
-Keep the terminal window open while you use n8n. Closing n8n removes the container, but your data stays in the `n8n_data` volume. To update, stop n8n, run `docker pull n8nio/n8n`, then start it again with the same command. Back up your data before updating.
+- **Yes:** personal projects, learning and automating your own business.
+- **Yes:** helping a client by building automations for their own work.
+- **No (without asking n8n first):** selling a product or service that is mostly n8n itself, such as letting people pay to use your n8n.
 
+Not sure? [Read the rules](https://docs.n8n.io/n8n-community-license/sustainable-use-license/) or write to license@n8n.io. This is not legal advice.
 
-## Can you use free n8n for business?
+## My simple plan for beginners
 
-n8n is not "open source" in the strict sense. It is **fair-code**, under the **Sustainable Use License**. In simple terms:
+1. **Just curious?** Take the 14-day trial. Download your work before it ends.
+2. **Want to keep learning for free?** Install the free version on your computer.
+3. **Already installed it?** Get the free key for the extras.
+4. **Need it to work day and night?** Compare renting a computer with Cloud Starter.
+5. **Working in a company or team?** Find out which missing feature you truly need, then pick the plan that has it.
 
-- **Allowed:** personal projects, learning and automating your own business.
-- **Also allowed:** being paid to consult or to build workflows for a client's internal use.
-- **Not allowed without another agreement:** selling a product or service whose value comes mostly from n8n, such as charging people for access to your hosted n8n.
+## Quick questions
 
-If your case is unclear, read the [license page](https://docs.n8n.io/n8n-community-license/sustainable-use-license/) or ask n8n at license@n8n.io. This is a summary, not legal advice.
+**Is there a free forever plan on n8n Cloud?**
+No. There is a 14-day trial, and then you pay.
 
-## The free-first path I suggest
+**Is the version on my computer really free?**
+Yes, n8n charges nothing for it. Other services you connect may still cost money.
 
-1. **Just curious?** Use the Cloud trial to see if you like how n8n works. Export your workflows before it ends.
-2. **Want to keep learning for free?** Install the Community edition locally.
-3. **Installed it?** Register it and unlock the free extras.
-4. **Need workflows running day and night?** Compare the cost and effort of your own server with Cloud Starter.
-5. **Working in a team or company?** Check which missing feature you really need, then pick the plan that includes it.
+**Do I need a bank card for the trial?**
+No.
 
-Pay when a real limit is blocking you, not before.
+**Does the free key run out?**
+n8n says it doesn't, once it is activated.
 
-## FAQ
-
-**Is there a free n8n Cloud plan?**
-No. Cloud has a 14-day free trial, then a paid plan.
-
-**Is self-hosted n8n really free?**
-The Community edition has no license fee. Your hardware, server and third-party services can still cost money.
-
-**Do I need a credit card for the trial?**
-Not for the n8n Cloud trial. The Business plan trial does require one.
-
-**Does the registration key expire?**
-n8n's documentation says that once activated, it does not.
-
-## Official sources
+## Where the facts come from
 
 - [n8n pricing](https://n8n.io/pricing/)
-- [Compare self-hosted editions](https://docs.n8n.io/deploy/host-n8n/community-edition-features/)
-- [Cloud free trial](https://docs.n8n.io/deploy/use-n8n-cloud/start-your-free-trial/)
+- [Free and paid editions on your computer](https://docs.n8n.io/deploy/host-n8n/community-edition-features/)
+- [The Cloud free trial](https://docs.n8n.io/deploy/use-n8n-cloud/start-your-free-trial/)
 - [Install with Docker](https://docs.n8n.io/deploy/host-n8n/install-options/install-with-docker/)
