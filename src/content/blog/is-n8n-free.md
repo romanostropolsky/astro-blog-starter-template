@@ -1,8 +1,8 @@
 ---
 title: 'Is n8n Free? A Simple Guide for Beginners'
 description: 'Is n8n free? A plain-language guide to every free and paid way to use n8n, with no technical background needed.'
-pubDate: 'Dec 02 2026'
-updatedDate: 'Dec 13 2026'
+pubDate: 'Dec 04 2026'
+updatedDate: 'Dec 17 2026'
 ---
 
 **Short answer: yes, n8n can be free, if you run it on your own computer.** If you want n8n to run it for you on the internet, you get a free 14-day trial, and after that you pay.
