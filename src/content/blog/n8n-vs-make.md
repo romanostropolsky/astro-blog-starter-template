@@ -1,6 +1,7 @@
 ---
 title: 'n8n vs Make: Which One Should a Beginner Pick?'
 description: 'A simple comparison of n8n and Make for people who are not programmers: price, free options, and how each one counts what you use.'
+heroImage: '/images/n8n-vs-make-cover.png'
 pubDate: 'Dec 17 2026'
 ---
 
