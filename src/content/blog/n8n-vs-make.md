@@ -26,6 +26,8 @@ This is the most important part of this guide.
 - **n8n counts runs.** One run is the whole chain, start to finish. A chain with 3 steps is one run. A chain with 30 steps is also one run.
 - **Make counts credits.** A credit is a small unit. Most steps in your chain use 1 credit each. So a chain with 5 steps uses about 5 credits every time it runs.
 
+![The same 5-step chain: 1 run in n8n, 5 credits in Make](/images/ill-runs-credits.png)
+
 So the same job costs different amounts:
 
 | Your job | In n8n | In Make |
@@ -33,7 +35,11 @@ So the same job costs different amounts:
 | A 5-step chain, once a day | about 30 runs a month | about 150 credits a month |
 | A 5-step chain, every hour | about 720 runs a month | about 3,600 credits a month |
 
-The Make numbers are my estimate from Make's rule "most steps use 1 credit". Some steps, such as certain AI tools, use more, and a few steps use none. Check Make's page for your own case.
+<div class="callout warn">
+
+**Careful.** The Make numbers are my estimate from Make's rule "most steps use 1 credit". Some steps, such as certain AI tools, use more, and a few use none. Check Make's page for your own case.
+
+</div>
 
 **What this means for you:** if your chains are long and run often, Make's credits can disappear quickly. In n8n, long chains cost the same as short ones.
 
@@ -77,6 +83,8 @@ Make's paid plans look cheaper at first. But 10,000 credits are **10,000 steps**
 If your chains are short and rare, Make can be cheaper and simpler. Honest answer: it depends on your job.
 
 ## Which one should I pick?
+
+![Pick Make if you want a quick start; pick n8n if you want a free version without a use limit](/images/ill-pick.png)
 
 **Pick Make if:**
 - you want to start in 5 minutes with nothing to install;
