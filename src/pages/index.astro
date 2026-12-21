@@ -3,30 +3,215 @@ import BaseHead from '../components/BaseHead.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('blog'))
+	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+	.slice(0, 3);
+
+const steps = [
+	{ title: 'Pick a boring task', text: 'Something you repeat every day or every week.' },
+	{ title: 'Let n8n do it', text: 'You build the chain once. After that it runs by itself.' },
+	{ title: 'You check the result', text: 'You stay in charge and approve what goes out.' },
+];
 ---
 
 <!doctype html>
 <html lang="en">
 	<head>
 		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+		<style>
+			.hero {
+				text-align: center;
+				padding: 2.5rem 0 2rem;
+			}
+			.hero .label {
+				display: inline-block;
+				font-weight: 700;
+				font-size: 0.85rem;
+				letter-spacing: 0.08em;
+				text-transform: uppercase;
+				color: #2a78d6;
+				background: #eaf2fc;
+				border-radius: 999px;
+				padding: 0.35rem 0.9rem;
+				margin: 0 0 1rem;
+			}
+			.hero h1 {
+				font-size: clamp(2rem, 6vw, 3.4rem);
+				line-height: 1.1;
+				margin: 0 0 1rem;
+			}
+			.hero p.lead {
+				font-size: clamp(1.1rem, 3vw, 1.35rem);
+				max-width: 36rem;
+				margin: 0 auto 1.5rem;
+			}
+			.button {
+				display: inline-block;
+				background: #2a78d6;
+				color: #fff;
+				font-weight: 700;
+				text-decoration: none;
+				border-radius: 12px;
+				padding: 0.8rem 1.6rem;
+			}
+			.button:hover {
+				background: #1f5fae;
+			}
+			section {
+				margin: 3rem 0;
+			}
+			section h2 {
+				text-align: center;
+				margin: 0 0 1.5rem;
+			}
+			.cards {
+				display: grid;
+				grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+				gap: 1.25rem;
+			}
+			.card {
+				display: block;
+				text-decoration: none;
+				color: inherit;
+				border: 2px solid #e4e3df;
+				border-radius: 16px;
+				overflow: hidden;
+				background: #fff;
+				transition: transform 0.15s ease, border-color 0.15s ease;
+			}
+			.card:hover {
+				transform: translateY(-3px);
+				border-color: #2a78d6;
+			}
+			.card img {
+				display: block;
+				width: 100%;
+				height: auto;
+				aspect-ratio: 2 / 1;
+				object-fit: cover;
+				background: #eaf2fc;
+			}
+			.card .body {
+				padding: 1rem 1.1rem 1.2rem;
+			}
+			.card h3 {
+				margin: 0 0 0.4rem;
+				font-size: 1.15rem;
+				line-height: 1.25;
+				color: #0b0b0b;
+			}
+			.card .date {
+				margin: 0;
+				font-size: 0.9rem;
+				color: #52514e;
+			}
+			.steps {
+				display: grid;
+				grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+				gap: 1.25rem;
+			}
+			.step {
+				background: #eaf2fc;
+				border: 2px solid #2a78d6;
+				border-radius: 16px;
+				padding: 1.2rem;
+				text-align: center;
+			}
+			.step:last-child {
+				background: #fdeee8;
+				border-color: #eb6834;
+			}
+			.step .num {
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				width: 2.4rem;
+				height: 2.4rem;
+				border-radius: 50%;
+				background: #2a78d6;
+				color: #fff;
+				font-weight: 800;
+				margin-bottom: 0.6rem;
+			}
+			.step:last-child .num {
+				background: #eb6834;
+			}
+			.step h3 {
+				margin: 0 0 0.4rem;
+				font-size: 1.15rem;
+			}
+			.step p {
+				margin: 0;
+			}
+			.about {
+				background: #eaf2fc;
+				border-left: 6px solid #2a78d6;
+				border-radius: 12px;
+				padding: 0.5rem 1.4rem;
+			}
+			.about h2 {
+				text-align: left;
+				margin: 0.8rem 0 0.4rem;
+			}
+		</style>
 	</head>
 	<body>
 		<Header />
 		<main>
-			<h1>Free Flow Blog</h1>
-			<p>
-				Practical n8n automation guides for beginners. Start with the free option, and pay only
-				when it makes sense.
-			</p>
-			<h2>Start here</h2>
-			<p>
-				<a href="/blog/is-n8n-free/">Is n8n Free? What You Get at $0 and When Paying Makes Sense</a>
-			</p>
-			<h2>How this blog works</h2>
-			<p>
-				Prices and limits come from the official n8n pages, and each guide shows the date I checked
-				them. I'm learning n8n myself, so I write down what goes wrong too.
-			</p>
+			<div class="hero">
+				<p class="label">Free Flow Blog</p>
+				<h1>Automation for people who don't code</h1>
+				<p class="lead">Simple guides to n8n and AI tools, with free options first.</p>
+				<a class="button" href="/blog/">Read the guides</a>
+			</div>
+
+			<section>
+				<h2>Latest guides</h2>
+				<div class="cards">
+					{
+						posts.map((post) => (
+							<a class="card" href={`/blog/${post.id}/`}>
+								{post.data.heroImage && <img src={post.data.heroImage} alt="" />}
+								<div class="body">
+									<h3>{post.data.title}</h3>
+									<p class="date">
+										{post.data.pubDate.toLocaleDateString('en-us', {
+											year: 'numeric',
+											month: 'short',
+											day: 'numeric',
+										})}
+									</p>
+								</div>
+							</a>
+						))
+					}
+				</div>
+			</section>
+
+			<section>
+				<h2>How automation works</h2>
+				<div class="steps">
+					{
+						steps.map((s, i) => (
+							<div class="step">
+								<div class="num">{i + 1}</div>
+								<h3>{s.title}</h3>
+								<p>{s.text}</p>
+							</div>
+						))
+					}
+				</div>
+			</section>
+
+			<section class="about">
+				<h2>How this blog works</h2>
+				<p>
+					Prices and limits come from the official n8n pages, and each guide shows the date I
+					checked them. I'm learning n8n myself, so I write down what goes wrong too.
+				</p>
+			</section>
 		</main>
 		<Footer />
 	</body>
