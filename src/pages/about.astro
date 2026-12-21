@@ -1,35 +1,121 @@
 ---
-import Layout from '../layouts/BlogPost.astro';
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE_TITLE } from '../consts';
 ---
 
-<Layout
-	title="About"
-	description="About Free Flow Blog: n8n automation guides for beginners."
-	pubDate={new Date('December 02 2026')}
-	heroImage="/blog-placeholder-about.jpg"
->
-	<p>Free Flow Blog is a notebook of n8n automation guides for beginners.</p>
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead
+			title={`About | ${SITE_TITLE}`}
+			description="Free Flow Blog is written by a beginner who learns n8n step by step with an AI assistant, and explains everything in plain words."
+		/>
+		<style>
+			.about-page {
+				max-width: 42rem;
+				margin: 0 auto;
+			}
+			.about-page h1 {
+				text-align: center;
+				margin: 1rem 0 1.5rem;
+			}
+			.about-page img {
+				display: block;
+				width: 100%;
+				height: auto;
+				border-radius: 16px;
+				margin: 0 0 1.5rem;
+			}
+			.about-page h2 {
+				margin: 2rem 0 0.5rem;
+			}
+			.about-page p {
+				margin: 0 0 1rem;
+			}
+			.box {
+				background: #eaf2fc;
+				border-left: 6px solid #2a78d6;
+				border-radius: 12px;
+				padding: 0.4rem 1.2rem;
+				margin: 1.5rem 0;
+			}
+			.box.orange {
+				background: #fdeee8;
+				border-color: #eb6834;
+			}
+			.button {
+				display: inline-block;
+				background: #2a78d6;
+				color: #fff;
+				font-weight: 700;
+				text-decoration: none;
+				border-radius: 12px;
+				padding: 0.8rem 1.6rem;
+			}
+			.button:hover {
+				background: #1f5fae;
+			}
+			.center {
+				text-align: center;
+				margin: 2rem 0;
+			}
+		</style>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<div class="about-page">
+				<h1>About Free Flow Blog</h1>
+				<img
+					src="/images/about-illustration.png"
+					alt="A laptop with a three-step n8n chain and an AI helper saying: try this step first"
+				/>
 
-	<p>
-		I'm new to n8n and to working with APIs. I run n8n on my own Windows PC in Docker, and I build
-		everything step by step with the help of an AI assistant.
-	</p>
+				<p>
+					Hi! I'm a beginner. I'm not a programmer, and I'm learning to build automations with n8n
+					step by step, with help from an AI assistant.
+				</p>
 
-	<p>What you can expect from the guides:</p>
+				<h2>Why this blog exists</h2>
+				<p>
+					Not long ago, building an automation meant knowing how to code. Now AI helpers and tools
+					like n8n let almost anyone try. I write down what I learn, in plain words, so you can
+					follow along without a technical background.
+				</p>
 
-	<ul>
-		<li>
-			<strong>Free first.</strong> I explain the free option before the paid one, and I say when paying
-			makes sense.
-		</li>
-		<li>
-			<strong>Real prices.</strong> Numbers come from official pages, with the date I checked them.
-		</li>
-		<li><strong>Honest mistakes.</strong> I show what broke and how I fixed it.</li>
-	</ul>
+				<h2>Free first</h2>
+				<p>
+					Every guide starts with the free or cheap way. After that, I show when paying for
+					something makes sense. You decide, not me.
+				</p>
 
-	<p>
-		Some links on this blog may become affiliate links. If they do, they will be marked, and I may
-		earn a commission at no extra cost to you.
-	</p>
-</Layout>
+				<h2>How I check the facts</h2>
+				<p>
+					Prices and limits come from the official pages of each tool, and I write down the date I
+					checked them. They can change, so please look again before you pay.
+				</p>
+
+				<div class="box">
+					<p>
+						<strong>What I use:</strong> a Windows computer, with n8n running on my own computer
+						through Docker.
+					</p>
+				</div>
+
+				<div class="box orange">
+					<p>
+						<strong>A note about AI:</strong> I write these guides with the help of an AI
+						assistant. I read every article and approve it before it goes online.
+					</p>
+				</div>
+
+				<div class="center">
+					<a class="button" href="/blog/is-n8n-free/">Start with: Is n8n free?</a>
+				</div>
+			</div>
+		</main>
+		<Footer />
+	</body>
+</html>
