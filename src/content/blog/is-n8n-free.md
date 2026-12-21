@@ -1,6 +1,7 @@
 ---
 title: 'Is n8n Free? A Simple Guide for Beginners'
 description: 'Is n8n free? A plain-language guide to every free and paid way to use n8n, with no technical background needed.'
+heroImage: '/images/is-n8n-free-cover.png'
 pubDate: 'Dec 04 2026'
 updatedDate: 'Dec 17 2026'
 ---
