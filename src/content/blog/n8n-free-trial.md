@@ -23,6 +23,10 @@ A good first project is a **daily social media post**. Every morning, n8n takes 
 
 Don't try to build everything at once. In 14 days, make the first two steps work, and you will already have learned a lot.
 
+![Five steps of a daily social media post that runs on autopilot](/images/ill-social-flow.png)
+
+![The 14 days of the trial, day by day](/images/ill-calendar.png)
+
 ## What you get
 
 - **14 days** of use.
@@ -82,11 +86,17 @@ One catch: the download holds only your workflows. Your **passwords and logins a
 3. Choose a backup.
 4. Click **Download workflows**.
 
-I suggest you do this a few days **before** the trial ends, not on the last day.
+<div class="callout tip">
+
+**Tip.** Download your work a few days **before** the trial ends, not on the last day.
+
+</div>
 
 ## What to do after the trial
 
 You have three simple choices:
+
+![After the 14 days: pay for Cloud, use the free version on your computer, or stop](/images/ill-after-trial.png)
 
 1. **Pay for Cloud.** Starter costs €20 a month if you pay for a year, and allows 2,500 runs a month. Pro costs €50 a month on a yearly plan, and allows 10,000 runs.
 2. **Move to the free version** on your own computer. It costs nothing, but you look after it yourself. It is explained in [the main guide](/blog/is-n8n-free/).
