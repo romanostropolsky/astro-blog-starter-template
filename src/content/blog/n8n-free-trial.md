@@ -1,6 +1,7 @@
 ---
 title: 'n8n Free Trial: What You Get in 14 Days'
 description: 'A simple guide to the n8n free trial: what you get, what you do not, how to start, and what happens when the 14 days end.'
+heroImage: '/images/n8n-free-trial-cover.png'
 pubDate: 'Dec 17 2026'
 ---
 
