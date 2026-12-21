@@ -25,8 +25,6 @@ Don't try to build everything at once. In 14 days, make the first two steps work
 
 ![Five steps of a daily social media post that runs on autopilot](/images/ill-social-flow.png)
 
-![The 14 days of the trial, day by day](/images/ill-calendar.png)
-
 ## What you get
 
 - **14 days** of use.
@@ -76,6 +74,8 @@ My tip: while you are learning, **start your workflow by hand** and only switch 
 - **You are not charged.** You don't need to cancel anything.
 - If you don't upgrade, your **account is deleted**.
 - You have **90 days** to download your workflows. After that they are gone forever.
+
+![The 14 days of the trial, day by day](/images/ill-calendar.png)
 
 One catch: the download holds only your workflows. Your **passwords and logins are not included**. You will add them again later.
 
