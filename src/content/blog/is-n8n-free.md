@@ -18,6 +18,8 @@ Imagine a row of dominoes. You tip the first one, and all the others fall by the
 
 n8n lets you build a row of dominoes for your computer work. For example: *"Every morning, find the latest news, and send it to my email."* You build it once, and then it runs by itself. Such a chain is called a **workflow**.
 
+![A row of dominoes: you tip the first one and the rest fall by themselves](/images/ill-dominoes.png)
+
 ## A real example: social media on autopilot
 
 Say you run a small page about cooking, and you want to post every day. Each day you must think of an idea, write the text, make a picture and publish. That is a lot of repeating work.
@@ -30,7 +32,9 @@ With n8n, you build the dominoes once:
 4. **n8n saves the draft** for you to look at.
 5. **You check it, press "OK",** and it goes out to your page. Nothing is posted without your approval.
 
-You spend 5 minutes a day instead of 1 hour.
+Your daily work shrinks to one thing: checking the draft.
+
+![Five steps of a daily social media post that runs on autopilot](/images/ill-social-flow.png)
 
 The same dominoes can also make **videos**. That is what I am building: a table of topics, then an AI writes the script, a voice reads it, and a video file comes out at the end. I'll show that whole journey in this blog, step by step.
 
@@ -46,6 +50,8 @@ There are two ways to use n8n:
 
 - **On your own computer.** Like a game you install. Free, but you look after it.
 - **On n8n's computers (called "Cloud").** Like a website you log in to. n8n looks after everything, but it costs money after the trial.
+
+![Two ways to use n8n: on your own computer, or on n8n's computers](/images/ill-two-ways.png)
 
 | Option | Price | Where it runs | In one sentence |
 |---|---|---|---|
@@ -91,6 +97,8 @@ This is a step many beginners miss, and it costs nothing. You give n8n your emai
 - **A fix-it helper**, to copy information from an old run and use it while you repair a problem.
 - **Notes on your runs**, to save and search extra information about them.
 
+![Email, then a free key, then free extras](/images/ill-free-key.png)
+
 ### How to get the key
 
 1. Open n8n on your computer.
@@ -99,11 +107,19 @@ This is a step many beginners miss, and it costs nothing. You give n8n your emai
 4. Click **Unlock**, type your email and click **Send me a free license key**.
 5. Open your email. Click the button inside it. Or go back to the same page, click **Enter activation key** and paste the key.
 
-n8n says the key never expires once it is activated. Keep it private, like a password.
+n8n says the key never expires once it is activated.
+
+<div class="callout tip">
+
+**Tip.** Keep the key private, like a password. Hide it in screenshots.
+
+</div>
 
 ## Option 3: The 14-day free trial
 
 Don't want to install anything? Use the trial. You make an account, and n8n opens in your web browser.
+
+![The 14 days of the trial, day by day](/images/ill-calendar.png)
 
 **What you get**
 
@@ -120,7 +136,11 @@ Nothing is charged. If you don't pay, n8n **deletes your account**. You have 90 
 
 One catch: the download holds only your workflows, **not your passwords and logins**. You'll need to add those again.
 
-My advice: download your work while the trial is still on. Don't wait for the last day.
+<div class="callout tip">
+
+**Tip.** Download your work while the trial is still on. Don't wait for the last day.
+
+</div>
 
 ### How fast can 1,000 runs disappear?
 
@@ -175,7 +195,13 @@ docker run -it --rm --name n8n -p 5678:5678 -e GENERIC_TIMEZONE="Europe/London" 
 
 Keep the black window open while you use n8n. Your work is saved in the data place from Step 1, so it is still there next time.
 
-Two warnings. First, if you already use n8n, **don't run these lines again**. Second, n8n now calls this method "outdated" and recommends a newer one, called Docker Compose. It is good for learning, but before you do anything serious, [read n8n's current guide](https://docs.n8n.io/deploy/host-n8n/install-options/install-using-docker-compose/) or ask an AI assistant to walk you through it.
+<div class="callout warn">
+
+**Careful.** If you already use n8n, **don't run these lines again**. They are for a brand new start.
+
+</div>
+
+Also, n8n now calls this method "outdated" and recommends a newer one, called Docker Compose. It is good for learning, but before you do anything serious, [read n8n's current guide](https://docs.n8n.io/deploy/host-n8n/install-options/install-using-docker-compose/) or ask an AI assistant to walk you through it.
 
 ## Can I use free n8n to make money?
 
@@ -194,6 +220,8 @@ Not sure? [Read the rules](https://docs.n8n.io/n8n-community-license/sustainable
 3. **Already installed it?** Get the free key for the extras.
 4. **Need it to work day and night?** Compare renting a computer with Cloud Starter.
 5. **Working in a company or team?** Find out which missing feature you truly need, then pick the plan that has it.
+
+![Five steps from curious to team, like a staircase](/images/ill-stairs.png)
 
 ## Quick questions
 
