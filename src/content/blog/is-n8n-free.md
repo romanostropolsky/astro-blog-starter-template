@@ -103,9 +103,13 @@ This is a step many beginners miss, and it costs nothing. You give n8n your emai
 
 1. Open n8n on your computer.
 2. In the bottom-left corner, click the **three dots**.
-3. Click **Settings**, then **Plan & usage**. On some versions it is called **Usage and plan**.
+3. Click **Settings**, then **Usage and plan**. On some versions it is called **Plan & usage**.
 4. Click **Unlock**, type your email and click **Send me a free license key**.
 5. Open your email. Click the button inside it. Or go back to the same page, click **Enter activation key** and paste the key.
+
+After you register, the page looks like this. Look for the little **Registered** label next to "Community Edition".
+
+![The Usage and plan page in n8n, showing Community Edition with a Registered label](/images/n8n-usage-and-plan.png)
 
 n8n says the key never expires once it is activated.
 
@@ -192,6 +196,14 @@ docker run -it --rm --name n8n -p 5678:5678 -e GENERIC_TIMEZONE="Europe/London" 
 ```
 
 **Step 3.** Open your web browser and go to `http://localhost:5678`. Make your account. You're in!
+
+After you log in, you will see your n8n home page. Mine looks like this (I cropped my own workflows out of the picture):
+
+![The n8n home page, called Overview, at localhost:5678](/images/n8n-overview.png)
+
+In Docker Desktop, on the **Containers** tab, a green dot next to **n8n** means it is running:
+
+![Docker Desktop with the n8n container running](/images/docker-containers.png)
 
 Keep the black window open while you use n8n. Your work is saved in the data place from Step 1, so it is still there next time.
 
