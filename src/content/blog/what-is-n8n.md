@@ -11,6 +11,8 @@ Think of a row of dominoes. You push the first one, and the rest fall by themsel
 
 I am a beginner. I set up n8n on my Windows computer with Docker, using hints from an AI assistant (Claude). So this guide is written for people who do not code.
 
+> **Good to know:** Claude has a free plan, but it has limits. You can only send a certain amount in a 5-hour window and in a week, and not all models are included. Check the current terms on the [Claude pricing page](https://claude.com/pricing).
+
 ## How does it work?
 
 An automation is like packing a lunchbox in the same order every morning. First something starts it, then the steps happen, then you have a result.
